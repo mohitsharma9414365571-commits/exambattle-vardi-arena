@@ -30,7 +30,8 @@ jobs:
       - name: Scaffold Android project if gradlew is missing
         run: |
           if [ ! -f android/gradlew ]; then
-            npx cap add android --pack-name com.vardiarena.exambattle
+            rm -rf android
+            npx cap add android
           fi
           npx cap sync android --no-open
 
