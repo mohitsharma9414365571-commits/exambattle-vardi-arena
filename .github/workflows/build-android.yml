@@ -27,8 +27,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync Capacitor Android
-        run: npx cap sync android --no-open || true
+      - name: Scaffold Android project if gradlew is missing
+        run: |
+          if [ ! -f android/gradlew ]; then
+            npx cap add android --pack-name com.vardiarena.exambattle
+          fi
+          npx cap sync android --no-open
 
       - name: Decode Release Keystore (if configured)
         if: env.KEYSTORE_BASE64 != ''
@@ -45,14 +49,10 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         working-directory: android
         run: |
-          chmod +x gradlew || true
-          if [ -f gradlew ]; then
-            ./gradlew assembleDebug
-            if [ -n "$KEYSTORE_BASE64" ]; then
-              ./gradlew bundleRelease
-            fi
-          else
-            echo "Gradle wrapper not yet initialized; run 'npx cap add android' once locally or in CI."
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            ./gradlew bundleRelease
           fi
 
       - name: Upload Artifacts
