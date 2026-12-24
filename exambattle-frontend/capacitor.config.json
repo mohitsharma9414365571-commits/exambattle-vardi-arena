@@ -1,0 +1,22 @@
+{
+  "appId": "com.vardiarena.exambattle",
+  "appName": "ExamBattle",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "buildOptions": {
+      "keystorePath": "release-key.keystore",
+      "keystoreAlias": "exambattle"
+    }
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#0B1020",
+      "showSpinner": false
+    }
+  }
+}

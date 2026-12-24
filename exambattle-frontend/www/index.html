@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ExamBattle — Vardi Arena</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Policy-Safe Banner Ad Slot (Home/Lobby only) -->
+    <div id="ad-banner-top" class="ad-slot ad-banner" data-placement="BANNER_TOP_LOBBY">
+      <span class="ad-badge">AD</span>
+      <span class="ad-label">AdMob Banner Slot • Lobby Only (Placeholder ID: <code id="banner-id-label"></code>)</span>
+    </div>
+
+    <!-- SCREEN 1: AUTH / FRONT PAGE -->
+    <section id="screen-auth" class="screen active">
+      <div class="hero-card">
+        <div class="pill">Google AdMob Hackathon Edition • Policy-Safe</div>
+        <h1>ExamBattle <span class="accent">Arena</span></h1>
+        <p class="subtitle">1v1 Exam Battles, Daily Streaks, 10+ Subjects &amp; Instant Weak-Topic Drills.</p>
+
+        <div class="auth-actions">
+          <button id="btn-google-login" class="btn btn-primary">
+            <span>Continue with Google (Save Progress &amp; Rank)</span>
+          </button>
+          <button id="btn-guest-login" class="btn btn-secondary">
+            <span>Continue as Guest (No Data Saved)</span>
+          </button>
+        </div>
+
+        <div class="notice-box">
+          <strong>Guest Mode Notice:</strong> Guest users can test battles immediately, but streaks, XP, mistake logs, and leaderboard ranks are <strong>not saved</strong> and reset on exit.
+        </div>
+
+        <div class="legal-links">
+          <button class="link-btn" data-open-modal="privacy">Privacy Policy</button>
+          <span>•</span>
+          <button class="link-btn" data-open-modal="terms">Terms &amp; Ad Disclosure</button>
+          <span>•</span>
+          <button class="link-btn" data-open-modal="ad-policy">AdMob Policy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: HOME / SUBJECTS -->
+    <section id="screen-home" class="screen">
+      <header class="topbar">
+        <div>
+          <div id="user-mode-badge" class="mode-badge">GUEST MODE</div>
+          <h2 id="user-greeting">Welcome, Aspirant</h2>
+        </div>
+        <div class="stats-row">
+          <div class="stat-chip">🔥 <span id="streak-count">0</span>d</div>
+          <div class="stat-chip">⚡ <span id="xp-count">0</span> XP</div>
+        </div>
+      </header>
+
+      <div id="guest-save-banner" class="warning-banner hidden">
+        <span>Guest session: progress won't be saved.</span>
+        <button id="btn-upgrade-google" class="mini-btn">Sign in with Google</button>
+      </div>
+
+      <div class="section-head">
+        <h3>Choose Subject (10+ Tracks)</h3>
+        <span class="muted">Backend questions sync later</span>
+      </div>
+
+      <div id="subject-grid" class="subject-grid"></div>
+
+      <div class="card challenge-card">
+        <div>
+          <strong>Challenge a Friend</strong>
+          <p class="muted">Share a 1v1 score invite on WhatsApp/Telegram.</p>
+        </div>
+        <button id="btn-share-challenge" class="btn btn-outline">Share Link</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: BATTLE ARENA -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-hud">
+        <span id="battle-subject" class="pill">Subject</span>
+        <span id="battle-q-num" class="muted">Q 1/10</span>
+        <span id="battle-timer" class="timer-chip">15s</span>
+      </div>
+
+      <div class="score-strip">
+        <div>You: <strong id="score-you">0</strong></div>
+        <div>Streak: <strong id="combo-you">0x</strong></div>
+        <div>Rival: <strong id="score-rival">0</strong></div>
+      </div>
+
+      <div class="card question-card">
+        <p id="question-text" class="question-text">Loading question...</p>
+        <div id="options-list" class="options-list"></div>
+      </div>
+
+      <div class="lifelines-row">
+        <button id="btn-lifeline-5050" class="btn btn-reward">
+          🎬 50-50 Lifeline (Rewarded Ad)
+        </button>
+        <button id="btn-lifeline-time" class="btn btn-reward">
+          🎬 +10s Timer (Rewarded Ad)
+        </button>
+      </div>
+
+      <div id="explanation-box" class="explanation-box hidden">
+        <div id="explanation-text"></div>
+        <button id="btn-next-question" class="btn btn-primary">Next Question</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="card center-card">
+        <h2 id="result-title">Battle Complete!</h2>
+        <p id="result-summary" class="subtitle"></p>
+        <div id="result-save-status" class="notice-box"></div>
+        <div class="result-actions">
+          <button id="btn-unlock-ai-explain" class="btn btn-reward">
+            🎬 Unlock AI Mistake Breakdown (Rewarded Ad)
+          </button>
+          <button id="btn-play-again" class="btn btn-primary">Play Another Battle</button>
+          <button id="btn-back-home" class="btn btn-secondary">Back to Subjects</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: LEADERBOARD -->
+    <section id="screen-leaderboard" class="screen">
+      <header class="topbar">
+        <h2>Leaderboard</h2>
+        <span class="pill">Demo / Backend Sync Ready</span>
+      </header>
+      <div id="leaderboard-list" class="leaderboard-list"></div>
+    </section>
+
+    <!-- SCREEN 6: PROFILE & SETTINGS -->
+    <section id="screen-profile" class="screen">
+      <header class="topbar">
+        <h2>Profile &amp; Compliance</h2>
+      </header>
+      <div class="card">
+        <p><strong>Account Type:</strong> <span id="profile-type">Guest</span></p>
+        <p><strong>Saved Streak:</strong> <span id="profile-streak">0 days</span></p>
+        <p><strong>Total XP:</strong> <span id="profile-xp">0</span></p>
+        <p><strong>Backend Status:</strong> <span id="profile-backend">Disconnected (Mock Mode)</span></p>
+        <div class="stack-gap">
+          <button id="btn-switch-account" class="btn btn-secondary">Switch Account / Sign Out</button>
+          <button class="btn btn-outline" data-open-modal="privacy">View Privacy Policy</button>
+          <button class="btn btn-outline" data-open-modal="ad-policy">AdMob Placement Map</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV (Hidden on Auth Screen) -->
+    <nav id="bottom-nav" class="bottom-nav hidden">
+      <button class="nav-btn active" data-target="screen-home">Subjects</button>
+      <button class="nav-btn" data-target="screen-leaderboard">Ranks</button>
+      <button class="nav-btn" data-target="screen-profile">Profile</button>
+    </nav>
+
+    <!-- AD INTERSTITIAL / REWARDED SIMULATOR MODAL (Frontend Test Layer) -->
+    <div id="ad-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="pill" id="ad-modal-type">REWARDED AD</div>
+        <h3 id="ad-modal-title">AdMob Frontend Preview</h3>
+        <p id="ad-modal-desc" class="muted"></p>
+        <div class="progress-bar"><div id="ad-progress-fill" class="progress-fill"></div></div>
+        <button id="btn-ad-complete" class="btn btn-primary" disabled>Claim Reward (Wait...)</button>
+        <button id="btn-ad-cancel" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- POLICY / LEGAL MODAL -->
+    <div id="info-modal" class="modal hidden">
+      <div class="modal-card">
+        <h3 id="info-modal-title">Policy</h3>
+        <div id="info-modal-body" class="modal-body"></div>
+        <button id="btn-close-info-modal" class="btn btn-primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

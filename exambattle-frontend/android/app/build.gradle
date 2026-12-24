@@ -1,0 +1,47 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace "com.vardiarena.exambattle"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.vardiarena.exambattle"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+        // Replace with your fresh Hackathon AdMob App ID before Play Store release:
+        manifestPlaceholders = [
+            ADMOB_APP_ID: "ca-app-pub-3940256099942544~3347511713"
+        ]
+    }
+
+    signingConfigs {
+        release {
+            if (System.getenv("KEYSTORE_BASE64") != null) {
+                storeFile file("../release-key.keystore")
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation project(':capacitor-android')
+    // When wiring native AdMob SDK / Capacitor plugin in Phase 2:
+    // implementation 'com.google.android.gms:play-services-ads:23.6.0'
+}
