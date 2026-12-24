@@ -33,7 +33,7 @@ jobs:
             rm -rf android
             npx cap add android
           fi
-          npx cap sync android --no-open
+          npx cap sync android
 
       - name: Decode Release Keystore (if configured)
         if: env.KEYSTORE_BASE64 != ''
