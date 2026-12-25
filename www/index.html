@@ -2,184 +2,403 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
   <title>ExamBattle — Vardi Arena</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
   <div id="app" class="app-shell">
-    <!-- Top Policy-Safe Banner Ad Slot (Home/Lobby only) -->
-    <div id="ad-banner-top" class="ad-slot ad-banner" data-placement="BANNER_TOP_LOBBY">
+    <!-- POLICY-SAFE TOP BANNER (Lobby/Home Only) -->
+    <div id="ad-banner-top" class="ad-slot ad-banner hidden" data-placement="BANNER_TOP_LOBBY">
       <span class="ad-badge">AD</span>
-      <span class="ad-label">AdMob Banner Slot • Lobby Only (Placeholder ID: <code id="banner-id-label"></code>)</span>
+      <span class="ad-label">AdMob Lobby Banner • <code id="banner-id-label"></code></span>
     </div>
 
-    <!-- SCREEN 1: AUTH / FRONT PAGE -->
+    <!-- ===================================== -->
+    <!-- SCREEN 1: PREMIUM AUTH / FRONT PAGE   -->
+    <!-- ===================================== -->
     <section id="screen-auth" class="screen active">
-      <div class="hero-card">
-        <div class="pill">Google AdMob Hackathon Edition • Policy-Safe</div>
-        <h1>ExamBattle <span class="accent">Arena</span></h1>
-        <p class="subtitle">1v1 Exam Battles, Daily Streaks, 10+ Subjects &amp; Instant Weak-Topic Drills.</p>
-
-        <div class="auth-actions">
-          <button id="btn-google-login" class="btn btn-primary">
-            <span>Continue with Google (Save Progress &amp; Rank)</span>
-          </button>
-          <button id="btn-guest-login" class="btn btn-secondary">
-            <span>Continue as Guest (No Data Saved)</span>
-          </button>
+      <div class="auth-wrap">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+            <path d="M32 6L54 16V31C54 44.5 44.6 54.4 32 58C19.4 54.4 10 44.5 10 31V16L32 6Z" fill="url(#shieldGrad)" stroke="#7dd3fc" stroke-width="2"/>
+            <path d="M23 33L29.5 39.5L42 25" stroke="#060913" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
 
-        <div class="notice-box">
-          <strong>Guest Mode Notice:</strong> Guest users can test battles immediately, but streaks, XP, mistake logs, and leaderboard ranks are <strong>not saved</strong> and reset on exit.
+        <div class="hero-pill">⚡ SEASON 01 • VARDI ARENA</div>
+        <h1 class="hero-title">ExamBattle <span class="grad-text">Arena</span></h1>
+        <p class="hero-sub">1v1 Live Quiz Battles, 12 Exam Tracks, Daily Streaks &amp; 24×7 AI Doubt Solver.</p>
+
+        <div class="auth-feature-strip">
+          <div class="af-item"><span>⚔️</span><strong>1v1 Arena</strong><small>Fast Battles</small></div>
+          <div class="af-item"><span>🤖</span><strong>AI Tutor</strong><small>Doubt Solver</small></div>
+          <div class="af-item"><span>🏆</span><strong>Live Ranks</strong><small>Top Aspirants</small></div>
+        </div>
+
+        <div class="auth-card glass-card">
+          <button id="btn-google-login" class="btn btn-google">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+              <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+              <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <button id="btn-guest-login" class="btn btn-guest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Continue as Guest</span>
+          </button>
+
+          <p class="auth-note">
+            <strong>Google:</strong> Saves XP, streaks, rank &amp; doubt history.<br/>
+            <strong>Guest:</strong> Instant access, <em>zero data saved</em> on exit.
+          </p>
         </div>
 
         <div class="legal-links">
-          <button class="link-btn" data-open-modal="privacy">Privacy Policy</button>
+          <button class="link-btn" data-open-modal="privacy">Privacy</button>
           <span>•</span>
-          <button class="link-btn" data-open-modal="terms">Terms &amp; Ad Disclosure</button>
+          <button class="link-btn" data-open-modal="terms">Terms</button>
           <span>•</span>
-          <button class="link-btn" data-open-modal="ad-policy">AdMob Policy</button>
+          <button class="link-btn" data-open-modal="ad-policy">Ad Policy</button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 2: HOME / SUBJECTS -->
+    <!-- ===================================== -->
+    <!-- SCREEN 2: HOME / DASHBOARD            -->
+    <!-- ===================================== -->
     <section id="screen-home" class="screen">
-      <header class="topbar">
-        <div>
-          <div id="user-mode-badge" class="mode-badge">GUEST MODE</div>
-          <h2 id="user-greeting">Welcome, Aspirant</h2>
+      <header class="home-header">
+        <div class="user-block">
+          <div class="avatar-ring" id="home-avatar">G</div>
+          <div>
+            <div id="user-mode-badge" class="mode-pill">GUEST</div>
+            <h2 id="user-greeting">Aspirant</h2>
+          </div>
         </div>
-        <div class="stats-row">
-          <div class="stat-chip">🔥 <span id="streak-count">0</span>d</div>
-          <div class="stat-chip">⚡ <span id="xp-count">0</span> XP</div>
+        <div class="hud-chips">
+          <div class="hud-chip fire"><span>🔥</span><strong id="streak-count">0</strong></div>
+          <div class="hud-chip xp"><span>⚡</span><strong id="xp-count">0</strong></div>
         </div>
       </header>
 
-      <div id="guest-save-banner" class="warning-banner hidden">
-        <span>Guest session: progress won't be saved.</span>
-        <button id="btn-upgrade-google" class="mini-btn">Sign in with Google</button>
+      <div id="guest-save-banner" class="guest-strip hidden">
+        <span>Guest mode — progress won't save.</span>
+        <button id="btn-upgrade-google" class="chip-cta">Sign In</button>
+      </div>
+
+      <!-- Featured Hero Action Card -->
+      <div class="featured-banner">
+        <div class="fb-left">
+          <span class="fb-tag">LIVE ARENA</span>
+          <h3>Quick 1v1 Exam Battle</h3>
+          <p>Beat rival aspirant in 15s/question sprint.</p>
+          <div class="fb-actions">
+            <button id="btn-quick-battle" class="btn btn-neon">Play Now ⚔️</button>
+            <button id="btn-open-ai-from-home" class="btn btn-glass-sm">Ask AI 🤖</button>
+          </div>
+        </div>
+        <div class="fb-visual">
+          <div class="pulse-ring"></div>
+          <span class="fb-emoji">🛡️</span>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Matches</span>
+          <strong id="kpi-matches">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Win Rate</span>
+          <strong id="kpi-winrate">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Best Combo</span>
+          <strong id="kpi-combo">0x</strong>
+        </div>
       </div>
 
       <div class="section-head">
-        <h3>Choose Subject (10+ Tracks)</h3>
-        <span class="muted">Backend questions sync later</span>
+        <h3>Exam Subjects <span class="count-badge">12</span></h3>
+        <span class="muted">Tap to enter arena</span>
       </div>
 
       <div id="subject-grid" class="subject-grid"></div>
 
-      <div class="card challenge-card">
+      <div class="glass-card share-banner">
         <div>
-          <strong>Challenge a Friend</strong>
-          <p class="muted">Share a 1v1 score invite on WhatsApp/Telegram.</p>
+          <strong>Challenge Dost on WhatsApp</strong>
+          <p class="muted">Send your score link &amp; earn bragging rights.</p>
         </div>
-        <button id="btn-share-challenge" class="btn btn-outline">Share Link</button>
+        <button id="btn-share-challenge" class="btn btn-outline-sm">Share</button>
       </div>
     </section>
 
-    <!-- SCREEN 3: BATTLE ARENA -->
+    <!-- ===================================== -->
+    <!-- SCREEN 3: 1V1 BATTLE ARENA            -->
+    <!-- ===================================== -->
     <section id="screen-battle" class="screen">
-      <div class="battle-hud">
-        <span id="battle-subject" class="pill">Subject</span>
-        <span id="battle-q-num" class="muted">Q 1/10</span>
-        <span id="battle-timer" class="timer-chip">15s</span>
+      <div class="battle-top">
+        <button id="btn-exit-battle" class="icon-circle-btn" aria-label="Back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="battle-meta">
+          <span id="battle-subject" class="battle-sub-title">Subject</span>
+          <span id="battle-q-num" class="muted">Question 1 of 5</span>
+        </div>
+        <div class="timer-ring-box">
+          <span id="battle-timer">15</span><small>s</small>
+        </div>
       </div>
 
-      <div class="score-strip">
-        <div>You: <strong id="score-you">0</strong></div>
-        <div>Streak: <strong id="combo-you">0x</strong></div>
-        <div>Rival: <strong id="score-rival">0</strong></div>
+      <div class="timer-track"><div id="timer-bar-fill" class="timer-bar-fill"></div></div>
+
+      <!-- Versus Scoreboard -->
+      <div class="versus-bar">
+        <div class="vs-side you">
+          <div class="vs-avatar">YOU</div>
+          <div>
+            <div class="vs-name" id="vs-you-name">You</div>
+            <div class="vs-score" id="score-you">0</div>
+          </div>
+        </div>
+        <div class="vs-center">
+          <span class="vs-badge">VS</span>
+          <div class="combo-pill" id="combo-you">0x Combo</div>
+        </div>
+        <div class="vs-side rival">
+          <div style="text-align:right">
+            <div class="vs-name">Rival Bot</div>
+            <div class="vs-score" id="score-rival">0</div>
+          </div>
+          <div class="vs-avatar rival-av">AI</div>
+        </div>
       </div>
 
-      <div class="card question-card">
-        <p id="question-text" class="question-text">Loading question...</p>
+      <div class="glass-card question-card">
+        <div class="q-tag">BACKEND SYNC SLOT</div>
+        <p id="question-text" class="question-text">Loading...</p>
         <div id="options-list" class="options-list"></div>
       </div>
 
-      <div class="lifelines-row">
-        <button id="btn-lifeline-5050" class="btn btn-reward">
-          🎬 50-50 Lifeline (Rewarded Ad)
+      <div class="lifelines-grid">
+        <button id="btn-lifeline-5050" class="lifeline-btn">
+          <span class="lf-icon">🎯</span>
+          <span>50-50 Lifeline</span>
+          <small>Watch Ad</small>
         </button>
-        <button id="btn-lifeline-time" class="btn btn-reward">
-          🎬 +10s Timer (Rewarded Ad)
+        <button id="btn-lifeline-time" class="lifeline-btn">
+          <span class="lf-icon">⏱️</span>
+          <span>+10s Boost</span>
+          <small>Watch Ad</small>
         </button>
       </div>
 
       <div id="explanation-box" class="explanation-box hidden">
-        <div id="explanation-text"></div>
-        <button id="btn-next-question" class="btn btn-primary">Next Question</button>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: RESULT -->
-    <section id="screen-result" class="screen">
-      <div class="card center-card">
-        <h2 id="result-title">Battle Complete!</h2>
-        <p id="result-summary" class="subtitle"></p>
-        <div id="result-save-status" class="notice-box"></div>
-        <div class="result-actions">
-          <button id="btn-unlock-ai-explain" class="btn btn-reward">
-            🎬 Unlock AI Mistake Breakdown (Rewarded Ad)
-          </button>
-          <button id="btn-play-again" class="btn btn-primary">Play Another Battle</button>
-          <button id="btn-back-home" class="btn btn-secondary">Back to Subjects</button>
+        <div class="exp-head">💡 Quick Explanation</div>
+        <p id="explanation-text"></p>
+        <div class="exp-actions">
+          <button id="btn-ask-ai-about-q" class="btn btn-glass-sm">Ask AI Tutor 🤖</button>
+          <button id="btn-next-question" class="btn btn-neon">Next →</button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 5: LEADERBOARD -->
-    <section id="screen-leaderboard" class="screen">
-      <header class="topbar">
-        <h2>Leaderboard</h2>
-        <span class="pill">Demo / Backend Sync Ready</span>
+    <!-- ===================================== -->
+    <!-- SCREEN 4: AI PROBLEM SOLVER CHATBOT   -->
+    <!-- ===================================== -->
+    <section id="screen-ai" class="screen">
+      <header class="ai-header">
+        <div class="ai-title-wrap">
+          <div class="ai-orb-avatar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>AI Doubt Solver</h2>
+            <span class="ai-status"><i class="dot-online"></i> Instant Exam Tutor • Ready</span>
+          </div>
+        </div>
+        <button id="btn-ai-boost" class="chip-cta-amber">⚡ Unlock Pro</button>
       </header>
+
+      <div class="ai-chips-row">
+        <button class="prompt-chip" data-prompt="Explain Article 32 with trick">Article 32</button>
+        <button class="prompt-chip" data-prompt="Ohm's law V=IR numerical trick">Ohm's Law</button>
+        <button class="prompt-chip" data-prompt="Profit and loss shortcut">Profit &amp; Loss</button>
+        <button class="prompt-chip" data-prompt="Universal donor blood group">Blood Groups</button>
+      </div>
+
+      <div id="ai-chat-stream" class="ai-chat-stream">
+        <div class="chat-bubble bot">
+          <strong>Namaste Aspirant! 🙏</strong><br/>
+          Koi bhi topic, formula, ya exam question samajh na aa raha ho toh yahan pooch. Step-by-step Hinglish explanation &amp; memory tricks milenge!
+        </div>
+      </div>
+
+      <form id="ai-chat-form" class="ai-input-bar">
+        <input id="ai-chat-input" type="text" placeholder="Ask any doubt (e.g. Article 32, Ohm's law)..." autocomplete="off" />
+        <button type="submit" class="send-btn" aria-label="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SCREEN 5: RESULT                      -->
+    <!-- ===================================== -->
+    <section id="screen-result" class="screen">
+      <div class="glass-card result-card">
+        <div class="result-trophy" id="result-trophy">🏆</div>
+        <h2 id="result-title">Victory!</h2>
+        <p id="result-summary" class="hero-sub"></p>
+
+        <div class="result-stats">
+          <div><span class="muted">You</span><strong id="res-you">0</strong></div>
+          <div><span class="muted">Rival</span><strong id="res-rival">0</strong></div>
+          <div><span class="muted">XP</span><strong id="res-xp">+0</strong></div>
+        </div>
+
+        <div id="result-save-status" class="save-note"></div>
+
+        <div class="result-actions">
+          <button id="btn-unlock-ai-explain" class="btn btn-amber">
+            🎬 Unlock AI Mistake Breakdown (Ad)
+          </button>
+          <button id="btn-play-again" class="btn btn-neon">Rematch ⚔️</button>
+          <button id="btn-back-home" class="btn btn-guest">Back to Arena</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SCREEN 6: LEADERBOARD                 -->
+    <!-- ===================================== -->
+    <section id="screen-leaderboard" class="screen">
+      <header class="home-header">
+        <div>
+          <div class="mode-pill">TOP ASPIRANTS</div>
+          <h2>Leaderboard</h2>
+        </div>
+        <span class="hero-pill" style="margin:0">Live Ready</span>
+      </header>
+      <div id="podium-row" class="podium-row"></div>
       <div id="leaderboard-list" class="leaderboard-list"></div>
     </section>
 
-    <!-- SCREEN 6: PROFILE & SETTINGS -->
+    <!-- ===================================== -->
+    <!-- SCREEN 7: PROFILE                     -->
+    <!-- ===================================== -->
     <section id="screen-profile" class="screen">
-      <header class="topbar">
-        <h2>Profile &amp; Compliance</h2>
-      </header>
-      <div class="card">
-        <p><strong>Account Type:</strong> <span id="profile-type">Guest</span></p>
-        <p><strong>Saved Streak:</strong> <span id="profile-streak">0 days</span></p>
-        <p><strong>Total XP:</strong> <span id="profile-xp">0</span></p>
-        <p><strong>Backend Status:</strong> <span id="profile-backend">Disconnected (Mock Mode)</span></p>
-        <div class="stack-gap">
-          <button id="btn-switch-account" class="btn btn-secondary">Switch Account / Sign Out</button>
-          <button class="btn btn-outline" data-open-modal="privacy">View Privacy Policy</button>
-          <button class="btn btn-outline" data-open-modal="ad-policy">AdMob Placement Map</button>
+      <header class="home-header">
+        <div>
+          <div class="mode-pill">ACCOUNT &amp; POLICY</div>
+          <h2>Profile</h2>
         </div>
+      </header>
+
+      <div class="glass-card profile-hero">
+        <div class="avatar-ring lg" id="profile-avatar">G</div>
+        <h3 id="profile-name">Guest</h3>
+        <p id="profile-type" class="muted">Non-Persistent Session</p>
+        <div class="kpi-grid" style="width:100%;margin-top:12px;">
+          <div class="kpi-card"><span class="kpi-label">Streak</span><strong id="profile-streak">0d</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Total XP</span><strong id="profile-xp">0</strong></div>
+          <div class="kpi-card"><span class="kpi-label">Backend</span><strong id="profile-backend">Mock</strong></div>
+        </div>
+      </div>
+
+      <div class="menu-list">
+        <button class="menu-item" data-open-modal="ad-policy">
+          <span>📢 AdMob Placement Map</span><span>›</span>
+        </button>
+        <button class="menu-item" data-open-modal="privacy">
+          <span>🔒 Privacy Policy</span><span>›</span>
+        </button>
+        <button class="menu-item" data-open-modal="terms">
+          <span>📄 Terms &amp; Ad Disclosure</span><span>›</span>
+        </button>
+        <button id="btn-switch-account" class="menu-item danger">
+          <span>🚪 Switch Account / Sign Out</span><span>›</span>
+        </button>
       </div>
     </section>
 
-    <!-- BOTTOM NAV (Hidden on Auth Screen) -->
+    <!-- ===================================== -->
+    <!-- FLOATING ICON BOTTOM NAV              -->
+    <!-- ===================================== -->
     <nav id="bottom-nav" class="bottom-nav hidden">
-      <button class="nav-btn active" data-target="screen-home">Subjects</button>
-      <button class="nav-btn" data-target="screen-leaderboard">Ranks</button>
-      <button class="nav-btn" data-target="screen-profile">Profile</button>
+      <button class="nav-btn active" data-target="screen-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+        </svg>
+        <span>Arena</span>
+      </button>
+
+      <button class="nav-btn" data-target="screen-ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8L12 3z"/>
+          <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+        </svg>
+        <span>AI Tutor</span>
+      </button>
+
+      <button class="nav-btn" data-target="screen-leaderboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/>
+          <path d="M7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3"/>
+        </svg>
+        <span>Ranks</span>
+      </button>
+
+      <button class="nav-btn" data-target="screen-profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+        <span>Profile</span>
+      </button>
     </nav>
 
-    <!-- AD INTERSTITIAL / REWARDED SIMULATOR MODAL (Frontend Test Layer) -->
+    <!-- AD PREVIEW MODAL -->
     <div id="ad-modal" class="modal hidden">
-      <div class="modal-card">
-        <div class="pill" id="ad-modal-type">REWARDED AD</div>
-        <h3 id="ad-modal-title">AdMob Frontend Preview</h3>
+      <div class="modal-card glass-card">
+        <div class="hero-pill" id="ad-modal-type">REWARDED AD</div>
+        <h3 id="ad-modal-title">Ad Preview</h3>
         <p id="ad-modal-desc" class="muted"></p>
         <div class="progress-bar"><div id="ad-progress-fill" class="progress-fill"></div></div>
-        <button id="btn-ad-complete" class="btn btn-primary" disabled>Claim Reward (Wait...)</button>
-        <button id="btn-ad-cancel" class="btn btn-secondary">Close</button>
+        <button id="btn-ad-complete" class="btn btn-neon" disabled>Wait...</button>
+        <button id="btn-ad-cancel" class="btn btn-guest" style="margin-top:8px;">Close</button>
       </div>
     </div>
 
-    <!-- POLICY / LEGAL MODAL -->
+    <!-- POLICY MODAL -->
     <div id="info-modal" class="modal hidden">
-      <div class="modal-card">
+      <div class="modal-card glass-card">
         <h3 id="info-modal-title">Policy</h3>
         <div id="info-modal-body" class="modal-body"></div>
-        <button id="btn-close-info-modal" class="btn btn-primary">Close</button>
+        <button id="btn-close-info-modal" class="btn btn-neon" style="width:100%;margin-top:12px;">Got It</button>
       </div>
     </div>
   </div>

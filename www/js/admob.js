@@ -29,9 +29,9 @@ class AdMobController {
     }
     this.lastInterstitialAt = Date.now();
     this._runPreviewModal({
-      type: "INTERSTITIAL AD (POLICY-CAPPED)",
-      title: "Match Summary Ad Slot",
-      desc: `Unit: ${APP_CONFIG.admob.units.interstitialBattleEnd} (Shown only every ${APP_CONFIG.admob.caps.interstitialEveryNBattles} battles with cooldown.)`,
+      type: "INTERSTITIAL AD • POLICY CAPPED",
+      title: "Match Transition Ad",
+      desc: `Unit: ${APP_CONFIG.admob.units.interstitialBattleEnd} • Shown only after every ${APP_CONFIG.admob.caps.interstitialEveryNBattles} battles with 3m cooldown.`,
       durationSec: 3,
       onComplete: onDone
     });
@@ -39,9 +39,9 @@ class AdMobController {
 
   showRewardedPreview(label, unitId, onRewarded) {
     this._runPreviewModal({
-      type: "REWARDED AD (USER-INITIATED)",
+      type: "REWARDED VIDEO • USER INITIATED",
       title: label,
-      desc: `Unit: ${unitId}. No cash/UPI payouts — strictly in-app study aid.`,
+      desc: `Unit: ${unitId} • Strictly in-app study/battle perk (no cash/UPI payouts).`,
       durationSec: 3,
       onComplete: onRewarded
     });
@@ -61,23 +61,23 @@ class AdMobController {
     descEl.textContent = desc;
     fillEl.style.width = "0%";
     claimBtn.disabled = true;
-    claimBtn.textContent = `Wait ${durationSec}s...`;
+    claimBtn.textContent = `Please wait ${durationSec}s...`;
     modal.classList.remove("hidden");
 
     let elapsed = 0;
     const interval = setInterval(() => {
-      elapsed += 0.2;
+      elapsed += 0.15;
       const pct = Math.min(100, (elapsed / durationSec) * 100);
       fillEl.style.width = `${pct}%`;
       const rem = Math.max(0, Math.ceil(durationSec - elapsed));
       if (rem > 0) {
-        claimBtn.textContent = `Wait ${rem}s...`;
+        claimBtn.textContent = `Please wait ${rem}s...`;
       } else {
         clearInterval(interval);
         claimBtn.disabled = false;
-        claimBtn.textContent = "Claim Reward";
+        claimBtn.textContent = "Claim Reward & Continue";
       }
-    }, 200);
+    }, 150);
 
     const cleanup = () => {
       clearInterval(interval);
