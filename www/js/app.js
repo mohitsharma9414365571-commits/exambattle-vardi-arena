@@ -3,11 +3,28 @@ import { SUBJECTS } from "./subjects.js";
 import { admob } from "./admob.js";
 import { askAiDoubtSolver } from "./ai-solver.js";
 
-const STORAGE_KEY_GOOGLE = "exambattle_google_profile_v2";
+const STORAGE_KEY_GOOGLE = "exambattle_google_profile_v3";
+
+const SUBJECT_CATEGORIES = {
+  polity: "ssc",
+  history: "ssc",
+  geography: "defence",
+  economy: "ssc",
+  physics: "science",
+  chemistry: "science",
+  biology: "science",
+  reasoning: "speed",
+  math: "speed",
+  current_affairs: "ssc",
+  computer: "speed",
+  static_gk: "defence"
+};
 
 const state = {
   mode: null, // "google" | "guest"
-  user: { name: "Guest", xp: 0, streak: 0, matches: 0, wins: 0, bestCombo: 0 },
+  lang: "Hinglish",
+  filter: "all",
+  user: { name: "Guest", xp: 0, streak: 0, matches: 0, wins: 0, bestCombo: 0, vault: [] },
   currentSubject: null,
   qIndex: 0,
   scoreYou: 0,
@@ -29,9 +46,9 @@ const MOCK_LEADERBOARD = [
 function loadGoogleProfile() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_GOOGLE);
-    return raw ? JSON.parse(raw) : { name: "Google Aspirant", xp: 0, streak: 1, matches: 0, wins: 0, bestCombo: 0 };
+    return raw ? JSON.parse(raw) : { name: "Google Aspirant", xp: 0, streak: 1, matches: 0, wins: 0, bestCombo: 0, vault: [] };
   } catch {
-    return { name: "Google Aspirant", xp: 0, streak: 1, matches: 0, wins: 0, bestCombo: 0 };
+    return { name: "Google Aspirant", xp: 0, streak: 1, matches: 0, wins: 0, bestCombo: 0, vault: [] };
   }
 }
 
@@ -47,10 +64,7 @@ function showScreen(id) {
   const nav = document.getElementById("bottom-nav");
   const banner = document.getElementById("ad-banner-top");
 
-  if (id === "screen-auth") {
-    nav.classList.add("hidden");
-    banner.classList.add("hidden");
-  } else if (id === "screen-battle") {
+  if (id === "screen-auth" || id === "screen-battle") {
     nav.classList.add("hidden");
     banner.classList.add("hidden");
   } else {
@@ -60,6 +74,7 @@ function showScreen(id) {
       b.classList.toggle("active", b.dataset.target === id);
     });
   }
+  if (id === "screen-profile") renderVault();
   renderHud();
 }
 
@@ -72,12 +87,14 @@ function renderHud() {
   document.getElementById("user-greeting").textContent = state.user.name;
   document.getElementById("streak-count").textContent = state.user.streak;
   document.getElementById("xp-count").textContent = state.user.xp;
+  document.getElementById("btn-lang-toggle").textContent = state.lang;
   document.getElementById("guest-save-banner").classList.toggle("hidden", !isGuest);
 
   const wr = state.user.matches > 0 ? `${Math.round((state.user.wins / state.user.matches) * 100)}%` : "—";
   document.getElementById("kpi-matches").textContent = state.user.matches;
   document.getElementById("kpi-winrate").textContent = wr;
   document.getElementById("kpi-combo").textContent = `${state.user.bestCombo}x`;
+  document.getElementById("vault-count").textContent = (state.user.vault || []).length;
 
   document.getElementById("profile-name").textContent = state.user.name;
   document.getElementById("profile-type").textContent = isGuest ? "Guest (Zero Data Saved)" : "Google Account (Progress Saved)";
@@ -88,12 +105,15 @@ function renderHud() {
 
 function renderSubjects() {
   const grid = document.getElementById("subject-grid");
+  const filtered = SUBJECTS.filter((s) => state.filter === "all" || SUBJECT_CATEGORIES[s.id] === state.filter);
+  document.getElementById("subject-count-badge").textContent = filtered.length;
   grid.innerHTML = "";
-  SUBJECTS.forEach((subj) => {
+  filtered.forEach((subj) => {
     const btn = document.createElement("button");
     btn.className = "subject-card";
+    btn.style.borderTop = `2px solid ${subj.accent}`;
     btn.innerHTML = `
-      <div class="subj-icon-box" style="background:${subj.glow};border:1px solid ${subj.accent}55;">${subj.icon}</div>
+      <div class="subj-icon-box" style="background:${subj.glow};border:1px solid ${subj.accent}66;">${subj.icon}</div>
       <div class="subj-title">${subj.name}</div>
       <div class="subj-exam">${subj.exam}</div>
       <div class="subj-topics">${subj.topics}</div>
@@ -103,10 +123,24 @@ function renderSubjects() {
   });
 }
 
+function renderVault() {
+  const list = document.getElementById("vault-list");
+  const statusEl = document.getElementById("vault-status-label");
+  const items = state.user.vault || [];
+  statusEl.textContent = state.mode === "google" ? "Saved on Google profile" : "Guest mode: not saved";
+  if (!items.length) {
+    list.innerHTML = `<div class="vault-item muted">No saved mistakes yet. Wrong battle questions appear here for Google users.</div>`;
+    return;
+  }
+  list.innerHTML = items.slice(-8).reverse().map((v) => `
+    <div class="vault-item"><strong>${v.subject}:</strong> ${v.text}</div>
+  `).join("");
+}
+
 function buildBackendPlaceholderQuestions(subject) {
   return Array.from({ length: 5 }, (_, i) => ({
     id: `${subject.id}_${i + 1}`,
-    text: `[${subject.name}] Question Slot #${i + 1} — Connect backend API to sync real exam MCQs for ${subject.topics}.`,
+    text: `[${subject.name}] Question Slot #${i + 1} — Connect backend API to sync real exam MCQs (${state.lang}).`,
     options: ["Option A (Backend)", "Option B (Backend)", "Option C (Backend)", "Option D (Backend)"],
     correctIndex: 0,
     explanation: "Live step-by-step explanation will load here once your Supabase/AI backend is wired."
@@ -181,6 +215,10 @@ function handleAnswer(selectedIdx) {
     if (state.combo > state.user.bestCombo) state.user.bestCombo = state.combo;
   } else {
     state.combo = 0;
+    if (state.mode === "google") {
+      state.user.vault = [...(state.user.vault || []), { subject: state.currentSubject.name, text: q.text }];
+      saveGoogleProfile();
+    }
   }
   if (Math.random() > 0.4) state.scoreRival += 100;
 
@@ -270,13 +308,13 @@ function openPolicyModal(type) {
   const body = document.getElementById("info-modal-body");
   if (type === "privacy") {
     title.textContent = "Privacy Policy";
-    body.innerHTML = "<p>Google Sign-In saves your XP, streaks, win rate, and leaderboard rank. Guest mode is completely non-persistent and stores zero data on exit.</p>";
+    body.innerHTML = "<p>Google Sign-In saves XP, streaks, win rate, Mistake Vault, and rank. Guest mode is non-persistent and stores zero data on exit.</p>";
   } else if (type === "ad-policy") {
     title.textContent = "AdMob Placement & Policy Map";
-    body.innerHTML = "<ul><li><strong>Banner:</strong> Home/Lobby only (zero overlap in battle)</li><li><strong>Interstitial:</strong> Every 2 battles with 3-min cooldown</li><li><strong>Rewarded:</strong> User-initiated 50-50, +10s timer, AI breakdown, and AI Pro boost (no cash/UPI payouts)</li></ul>";
+    body.innerHTML = "<ul><li><strong>Banner:</strong> Home/Lobby only</li><li><strong>Interstitial:</strong> Every 2 battles with 3-min cooldown</li><li><strong>Rewarded:</strong> User-initiated 50-50, +10s timer, AI breakdown, and AI Pro (no cash/UPI payouts)</li></ul>";
   } else {
     title.textContent = "Terms & Ad Disclosure";
-    body.innerHTML = "<p>Educational exam preparation app for competitive aspirants. Backend MCQs & live AI APIs sync after deployment.</p>";
+    body.innerHTML = "<p>Educational exam prep app. Backend MCQs & live AI APIs sync after deployment.</p>";
   }
   modal.classList.remove("hidden");
 }
@@ -292,7 +330,7 @@ document.getElementById("btn-google-login").onclick = () => {
 };
 document.getElementById("btn-guest-login").onclick = () => {
   state.mode = "guest";
-  state.user = { name: "Guest", xp: 0, streak: 0, matches: 0, wins: 0, bestCombo: 0 };
+  state.user = { name: "Guest", xp: 0, streak: 0, matches: 0, wins: 0, bestCombo: 0, vault: [] };
   showScreen("screen-home");
 };
 document.getElementById("btn-upgrade-google").onclick = () => showScreen("screen-auth");
@@ -302,6 +340,22 @@ document.getElementById("btn-switch-account").onclick = () => {
   showScreen("screen-auth");
 };
 
+document.getElementById("btn-lang-toggle").onclick = () => {
+  const order = ["Hinglish", "Hindi", "EN"];
+  state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+  renderHud();
+};
+
+document.querySelectorAll(".filter-pill").forEach((pill) => {
+  pill.onclick = () => {
+    document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    state.filter = pill.dataset.filter;
+    renderSubjects();
+  };
+});
+
+document.getElementById("btn-open-vault").onclick = () => showScreen("screen-profile");
 document.getElementById("btn-quick-battle").onclick = () => startBattle(SUBJECTS[0]);
 document.getElementById("btn-open-ai-from-home").onclick = () => showScreen("screen-ai");
 document.getElementById("btn-exit-battle").onclick = () => { clearInterval(state.timerId); showScreen("screen-home"); };
@@ -355,6 +409,10 @@ document.getElementById("btn-ai-boost").onclick = () => {
   admob.showRewardedPreview("AI Tutor Pro Session", APP_CONFIG.admob.units.rewardedAiDoubtBoost, () => {
     appendChatBubble("⚡ **AI Pro Boost Activated!** Extra detailed exam tricks unlocked for this session.", "bot");
   });
+};
+document.getElementById("btn-ai-clear").onclick = () => {
+  document.getElementById("ai-chat-stream").innerHTML =
+    `<div class="chat-bubble bot"><strong>Chat cleared.</strong> Ask any doubt to start fresh!</div>`;
 };
 
 document.getElementById("ai-chat-form").onsubmit = (e) => {

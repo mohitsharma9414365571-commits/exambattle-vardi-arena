@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#060913" />
+  <meta name="theme-color" content="#070a18" />
   <title>ExamBattle — Vardi Arena</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
+  <div class="aurora-layer">
+    <div class="aurora a1"></div>
+    <div class="aurora a2"></div>
+    <div class="aurora a3"></div>
+    <div class="aurora a4"></div>
+  </div>
 
   <div id="app" class="app-shell">
     <!-- POLICY-SAFE TOP BANNER (Lobby/Home Only) -->
@@ -20,31 +23,34 @@
     </div>
 
     <!-- ===================================== -->
-    <!-- SCREEN 1: PREMIUM AUTH / FRONT PAGE   -->
+    <!-- SCREEN 1: FULL-HEIGHT CENTERED AUTH    -->
     <!-- ===================================== -->
-    <section id="screen-auth" class="screen active">
-      <div class="auth-wrap">
-        <div class="brand-emblem">
-          <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-            <path d="M32 6L54 16V31C54 44.5 44.6 54.4 32 58C19.4 54.4 10 44.5 10 31V16L32 6Z" fill="url(#shieldGrad)" stroke="#7dd3fc" stroke-width="2"/>
-            <path d="M23 33L29.5 39.5L42 25" stroke="#060913" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="shieldGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#38bdf8"/>
-                <stop offset="1" stop-color="#6366f1"/>
-              </linearGradient>
-            </defs>
-          </svg>
+    <section id="screen-auth" class="screen auth-screen active">
+      <div class="auth-center-stage">
+        <div class="auth-top-badge">⚡ SEASON 01 • VARDI ARENA</div>
+
+        <div class="brand-emblem-wrap">
+          <div class="brand-emblem">
+            <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+              <path d="M32 6L54 16V31C54 44.5 44.6 54.4 32 58C19.4 54.4 10 44.5 10 31V16L32 6Z" fill="url(#shieldGrad)" stroke="#bae6fd" stroke-width="2"/>
+              <path d="M23 33L29.5 39.5L42 25" stroke="#070a18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="shieldGrad" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8"/>
+                  <stop offset="0.55" stop-color="#a855f7"/>
+                  <stop offset="1" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h1 class="hero-title">ExamBattle <span class="grad-text">Arena</span></h1>
+          <p class="hero-sub">1v1 Live Quiz Battles, 12 Exam Tracks, Daily Streaks &amp; 24×7 AI Doubt Solver.</p>
         </div>
 
-        <div class="hero-pill">⚡ SEASON 01 • VARDI ARENA</div>
-        <h1 class="hero-title">ExamBattle <span class="grad-text">Arena</span></h1>
-        <p class="hero-sub">1v1 Live Quiz Battles, 12 Exam Tracks, Daily Streaks &amp; 24×7 AI Doubt Solver.</p>
-
         <div class="auth-feature-strip">
-          <div class="af-item"><span>⚔️</span><strong>1v1 Arena</strong><small>Fast Battles</small></div>
-          <div class="af-item"><span>🤖</span><strong>AI Tutor</strong><small>Doubt Solver</small></div>
-          <div class="af-item"><span>🏆</span><strong>Live Ranks</strong><small>Top Aspirants</small></div>
+          <div class="af-item c-cyan"><span>⚔️</span><strong>1v1 Arena</strong><small>Fast Battles</small></div>
+          <div class="af-item c-violet"><span>🤖</span><strong>AI Tutor</strong><small>Doubt Solver</small></div>
+          <div class="af-item c-amber"><span>🏆</span><strong>Live Ranks</strong><small>Top Aspirants</small></div>
         </div>
 
         <div class="auth-card glass-card">
@@ -65,9 +71,10 @@
             <span>Continue as Guest</span>
           </button>
 
+          <div class="auth-divider"><span>DATA &amp; PRIVACY</span></div>
           <p class="auth-note">
-            <strong>Google:</strong> Saves XP, streaks, rank &amp; doubt history.<br/>
-            <strong>Guest:</strong> Instant access, <em>zero data saved</em> on exit.
+            <strong>Google:</strong> Saves XP, streaks, rank &amp; mistake vault.<br/>
+            <strong>Guest:</strong> Instant play, <em>zero data saved</em> on exit.
           </p>
         </div>
 
@@ -82,7 +89,7 @@
     </section>
 
     <!-- ===================================== -->
-    <!-- SCREEN 2: HOME / DASHBOARD            -->
+    <!-- SCREEN 2: COLORFUL HOME DASHBOARD     -->
     <!-- ===================================== -->
     <section id="screen-home" class="screen">
       <header class="home-header">
@@ -94,6 +101,7 @@
           </div>
         </div>
         <div class="hud-chips">
+          <button id="btn-lang-toggle" class="lang-chip" title="Toggle language mode">Hinglish</button>
           <div class="hud-chip fire"><span>🔥</span><strong id="streak-count">0</strong></div>
           <div class="hud-chip xp"><span>⚡</span><strong id="xp-count">0</strong></div>
         </div>
@@ -107,7 +115,7 @@
       <!-- Featured Hero Action Card -->
       <div class="featured-banner">
         <div class="fb-left">
-          <span class="fb-tag">LIVE ARENA</span>
+          <span class="fb-tag">LIVE ARENA • SEASON 01</span>
           <h3>Quick 1v1 Exam Battle</h3>
           <p>Beat rival aspirant in 15s/question sprint.</p>
           <div class="fb-actions">
@@ -123,26 +131,45 @@
 
       <!-- Quick Stats Strip -->
       <div class="kpi-grid">
-        <div class="kpi-card">
+        <div class="kpi-card k-cyan">
           <span class="kpi-label">Matches</span>
           <strong id="kpi-matches">0</strong>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card k-emerald">
           <span class="kpi-label">Win Rate</span>
           <strong id="kpi-winrate">—</strong>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card k-amber">
           <span class="kpi-label">Best Combo</span>
           <strong id="kpi-combo">0x</strong>
         </div>
       </div>
 
+      <!-- Exam Filter Pills -->
+      <div class="filter-row" id="exam-filter-row">
+        <button class="filter-pill active" data-filter="all">All (12)</button>
+        <button class="filter-pill" data-filter="defence">Defence</button>
+        <button class="filter-pill" data-filter="ssc">SSC / GK</button>
+        <button class="filter-pill" data-filter="science">Science</button>
+        <button class="filter-pill" data-filter="speed">Speed</button>
+      </div>
+
       <div class="section-head">
-        <h3>Exam Subjects <span class="count-badge">12</span></h3>
+        <h3>Exam Subjects <span class="count-badge" id="subject-count-badge">12</span></h3>
         <span class="muted">Tap to enter arena</span>
       </div>
 
       <div id="subject-grid" class="subject-grid"></div>
+
+      <!-- Daily Mistake Vault & Revision Card -->
+      <div class="glass-card vault-card">
+        <div>
+          <span class="mini-tag">SMART RETENTION</span>
+          <strong>Mistake Vault &amp; Daily Drill</strong>
+          <p class="muted">Review saved weak topics (<span id="vault-count">0</span> items) before battle.</p>
+        </div>
+        <button id="btn-open-vault" class="btn btn-violet-sm">Vault</button>
+      </div>
 
       <div class="glass-card share-banner">
         <div>
@@ -172,7 +199,6 @@
 
       <div class="timer-track"><div id="timer-bar-fill" class="timer-bar-fill"></div></div>
 
-      <!-- Versus Scoreboard -->
       <div class="versus-bar">
         <div class="vs-side you">
           <div class="vs-avatar">YOU</div>
@@ -224,9 +250,9 @@
     </section>
 
     <!-- ===================================== -->
-    <!-- SCREEN 4: AI PROBLEM SOLVER CHATBOT   -->
+    <!-- SCREEN 4: AI CHATBOT (PINNED BOTTOM)  -->
     <!-- ===================================== -->
-    <section id="screen-ai" class="screen">
+    <section id="screen-ai" class="screen ai-screen">
       <header class="ai-header">
         <div class="ai-title-wrap">
           <div class="ai-orb-avatar">
@@ -239,7 +265,10 @@
             <span class="ai-status"><i class="dot-online"></i> Instant Exam Tutor • Ready</span>
           </div>
         </div>
-        <button id="btn-ai-boost" class="chip-cta-amber">⚡ Unlock Pro</button>
+        <div class="ai-head-actions">
+          <button id="btn-ai-clear" class="icon-circle-btn sm" title="Clear chat">🗑️</button>
+          <button id="btn-ai-boost" class="chip-cta-amber">⚡ Pro</button>
+        </div>
       </header>
 
       <div class="ai-chips-row">
@@ -252,12 +281,12 @@
       <div id="ai-chat-stream" class="ai-chat-stream">
         <div class="chat-bubble bot">
           <strong>Namaste Aspirant! 🙏</strong><br/>
-          Koi bhi topic, formula, ya exam question samajh na aa raha ho toh yahan pooch. Step-by-step Hinglish explanation &amp; memory tricks milenge!
+          Koi bhi topic, formula, ya exam question samajh na aa raha ho toh neeche pooch. Step-by-step explanation &amp; memory tricks milenge!
         </div>
       </div>
 
       <form id="ai-chat-form" class="ai-input-bar">
-        <input id="ai-chat-input" type="text" placeholder="Ask any doubt (e.g. Article 32, Ohm's law)..." autocomplete="off" />
+        <input id="ai-chat-input" type="text" placeholder="Ask any doubt..." autocomplete="off" />
         <button type="submit" class="send-btn" aria-label="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
@@ -302,19 +331,19 @@
           <div class="mode-pill">TOP ASPIRANTS</div>
           <h2>Leaderboard</h2>
         </div>
-        <span class="hero-pill" style="margin:0">Live Ready</span>
+        <span class="hero-pill" style="margin:0">Season 01</span>
       </header>
       <div id="podium-row" class="podium-row"></div>
       <div id="leaderboard-list" class="leaderboard-list"></div>
     </section>
 
     <!-- ===================================== -->
-    <!-- SCREEN 7: PROFILE                     -->
+    <!-- SCREEN 7: PROFILE & MISTAKE VAULT     -->
     <!-- ===================================== -->
     <section id="screen-profile" class="screen">
       <header class="home-header">
         <div>
-          <div class="mode-pill">ACCOUNT &amp; POLICY</div>
+          <div class="mode-pill">ACCOUNT &amp; VAULT</div>
           <h2>Profile</h2>
         </div>
       </header>
@@ -324,10 +353,18 @@
         <h3 id="profile-name">Guest</h3>
         <p id="profile-type" class="muted">Non-Persistent Session</p>
         <div class="kpi-grid" style="width:100%;margin-top:12px;">
-          <div class="kpi-card"><span class="kpi-label">Streak</span><strong id="profile-streak">0d</strong></div>
-          <div class="kpi-card"><span class="kpi-label">Total XP</span><strong id="profile-xp">0</strong></div>
-          <div class="kpi-card"><span class="kpi-label">Backend</span><strong id="profile-backend">Mock</strong></div>
+          <div class="kpi-card k-amber"><span class="kpi-label">Streak</span><strong id="profile-streak">0d</strong></div>
+          <div class="kpi-card k-cyan"><span class="kpi-label">Total XP</span><strong id="profile-xp">0</strong></div>
+          <div class="kpi-card k-emerald"><span class="kpi-label">Backend</span><strong id="profile-backend">Mock</strong></div>
         </div>
+      </div>
+
+      <div id="vault-panel" class="glass-card vault-panel">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h3>Mistake Vault</h3>
+          <span class="muted" id="vault-status-label">Synced on Google login</span>
+        </div>
+        <div id="vault-list" class="vault-list"></div>
       </div>
 
       <div class="menu-list">
@@ -346,9 +383,7 @@
       </div>
     </section>
 
-    <!-- ===================================== -->
-    <!-- FLOATING ICON BOTTOM NAV              -->
-    <!-- ===================================== -->
+    <!-- FLOATING ICON BOTTOM NAV -->
     <nav id="bottom-nav" class="bottom-nav hidden">
       <button class="nav-btn active" data-target="screen-home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
