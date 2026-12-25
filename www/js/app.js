@@ -141,15 +141,6 @@ function renderVault() {
   `).join("");
 }
 
-function buildBackendPlaceholderQuestions(subject) {
-  return Array.from({ length: 5 }, (_, i) => ({
-    id: `${subject.id}_${i + 1}`,
-    text: `[${subject.name}] Question Slot #${i + 1} — Connect backend API to sync real exam MCQs (${state.lang}).`,
-    options: ["Option A (Backend)", "Option B (Backend)", "Option C (Backend)", "Option D (Backend)"],
-    correctIndex: 0,
-    explanation: "Live step-by-step explanation will load here once your Supabase/AI backend is wired."
-  }));
-}
 
 
 let liveArena = null;
@@ -397,6 +388,10 @@ function openPolicyModal(type) {
   }
   modal.classList.remove("hidden");
 }
+
+window.addEventListener("error", (ev) => {
+  console.error("ExamBattle runtime error:", ev.error || ev.message);
+});
 
 // Init
 document.getElementById("banner-id-label").textContent = APP_CONFIG.admob.units.bannerLobby;
