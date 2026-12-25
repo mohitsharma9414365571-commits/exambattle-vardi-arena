@@ -416,6 +416,24 @@
       </button>
     </nav>
 
+    <!-- QUIZ LENGTH SELECTOR MODAL (Before 1v1 Battle Starts) -->
+    <div id="quiz-setup-modal" class="modal hidden">
+      <div class="modal-card glass-card">
+        <div class="hero-pill">LIVE 1V1 SETUP</div>
+        <h3 id="setup-subject-title">Select Quiz Length</h3>
+        <p class="muted">Dono players ka timer ek saath chalega. Jo pehle sahi jawab dega, usko +150 speed bonus milega!</p>
+        <div class="quiz-count-grid" id="quiz-count-grid">
+          <button class="count-opt-btn" data-count="5">5 Qs</button>
+          <button class="count-opt-btn active" data-count="10">10 Qs</button>
+          <button class="count-opt-btn" data-count="15">15 Qs</button>
+          <button class="count-opt-btn" data-count="20">20 Qs</button>
+          <button class="count-opt-btn" data-count="25">25 Qs</button>
+        </div>
+        <button id="btn-confirm-start-battle" class="btn btn-neon" style="width:100%;margin-top:14px;">Start Live 1v1 ⚔️</button>
+        <button id="btn-cancel-setup-modal" class="btn btn-guest" style="width:100%;margin-top:8px;">Cancel</button>
+      </div>
+    </div>
+
     <!-- AD PREVIEW MODAL -->
     <div id="ad-modal" class="modal hidden">
       <div class="modal-card glass-card">

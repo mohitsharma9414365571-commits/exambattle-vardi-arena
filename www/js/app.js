@@ -2,6 +2,7 @@ import { APP_CONFIG } from "./config.js";
 import { SUBJECTS } from "./subjects.js";
 import { admob } from "./admob.js";
 import { askAiDoubtSolver } from "./ai-solver.js";
+import { LiveArenaEngine } from "./live-arena.js";
 
 const STORAGE_KEY_GOOGLE = "exambattle_google_profile_v3";
 
@@ -32,7 +33,10 @@ const state = {
   combo: 0,
   timer: 15,
   timerId: null,
-  questions: []
+  questions: [],
+  pendingSubject: null,
+  selectedQuestionCount: 10,
+  raceStatus: "Synced 1v1 clock active — first correct answer gets +150!"
 };
 
 const MOCK_LEADERBOARD = [
@@ -147,7 +151,79 @@ function buildBackendPlaceholderQuestions(subject) {
   }));
 }
 
-function startBattle(subject) {
+
+let liveArena = null;
+
+function openQuizSetupModal(subject) {
+  state.pendingSubject = subject || SUBJECTS[0];
+  document.getElementById("setup-subject-title").textContent = `${state.pendingSubject.name} — Quiz Length`;
+  document.querySelectorAll(".count-opt-btn").forEach((b) => {
+    b.classList.toggle("active", Number(b.dataset.count) === state.selectedQuestionCount);
+  });
+  document.getElementById("quiz-setup-modal").classList.remove("hidden");
+}
+
+function buildBackendPlaceholderQuestions(subject, count = 10) {
+  return Array.from({ length: count }, (_, i) => ({
+    id: `${subject.id}_${i + 1}`,
+    text: `[${subject.name}] Q${i + 1}/${count} — Synced from Supabase questions bank (${state.lang}).`,
+    options: ["Option A (DB)", "Option B (DB)", "Option C (DB)", "Option D (DB)"],
+    correctIndex: 0,
+    explanation: "Verified explanation + source reference loads here after DB/API wiring."
+  }));
+}
+
+async function launchLiveBattle(subject, count) {
+  liveArena?.destroy();
+  state.currentSubject = subject || SUBJECTS[0];
+  state.selectedQuestionCount = count || 10;
+  state.qIndex = 0;
+  state.scoreYou = 0;
+  state.scoreRival = 0;
+  state.combo = 0;
+  state.raceStatus = "Live 1v1 clock started — answer first for +150!";
+  state.questions = buildBackendPlaceholderQuestions(state.currentSubject, state.selectedQuestionCount);
+
+  liveArena = new LiveArenaEngine({
+    onSyncState: (ev) => {
+      if (ev.type === "rival_scored") {
+        state.scoreRival = ev.scoreRival;
+        document.getElementById("score-rival").textContent = state.scoreRival;
+        const msg = ev.isFirst
+          ? `⚡ Rival answered FIRST (+${ev.points} pts)!`
+          : `Rival answered right (+${ev.points} pts).`;
+        setRaceBanner(msg);
+      }
+    },
+    onMatchEnd: () => finishBattle()
+  });
+
+  await liveArena.createOrJoinRoom({
+    subjectId: state.currentSubject.id,
+    questionCount: state.selectedQuestionCount,
+    userId: state.user.name,
+    questions: state.questions
+  });
+
+  document.getElementById("vs-you-name").textContent = state.user.name;
+  showScreen("screen-battle");
+  renderQuestion();
+}
+
+function setRaceBanner(text) {
+  let el = document.getElementById("race-status-banner");
+  const qCard = document.querySelector(".question-card");
+  if (!el && qCard) {
+    el = document.createElement("div");
+    el.id = "race-status-banner";
+    el.className = "race-banner";
+    qCard.parentNode.insertBefore(el, qCard);
+  }
+  if (el) el.textContent = text;
+}
+
+function startBattle(subject) { openQuizSetupModal(subject); }
+function _legacyStartBattle(subject) {
   state.currentSubject = subject || SUBJECTS[0];
   state.qIndex = 0;
   state.scoreYou = 0;
@@ -202,6 +278,7 @@ function renderQuestion() {
 function handleAnswer(selectedIdx) {
   clearInterval(state.timerId);
   const q = state.questions[state.qIndex];
+  const res = liveArena?.submitPlayerAnswer(state.qIndex, selectedIdx) || { isCorrect: selectedIdx === q.correctIndex, isFirst: true, points: 100, scoreRival: state.scoreRival };
   const buttons = document.querySelectorAll(".option-btn");
   buttons.forEach((b, idx) => {
     b.disabled = true;
@@ -209,18 +286,20 @@ function handleAnswer(selectedIdx) {
     if (idx === selectedIdx && idx !== q.correctIndex) b.classList.add("wrong");
   });
 
-  if (selectedIdx === q.correctIndex) {
+  if (res.isCorrect) {
     state.combo += 1;
-    state.scoreYou += 100 * Math.max(1, state.combo);
+    state.scoreYou += res.points + (state.combo > 1 ? 25 : 0);
     if (state.combo > state.user.bestCombo) state.user.bestCombo = state.combo;
+    setRaceBanner(res.isFirst ? `🏆 You answered FIRST! +${res.points} speed pts` : `✅ Correct! +${res.points} pts`);
   } else {
     state.combo = 0;
+    setRaceBanner("❌ Wrong / Timeout — 0 pts this round.");
     if (state.mode === "google") {
       state.user.vault = [...(state.user.vault || []), { subject: state.currentSubject.name, text: q.text }];
       saveGoogleProfile();
     }
   }
-  if (Math.random() > 0.4) state.scoreRival += 100;
+  state.scoreRival = res.scoreRival;
 
   document.getElementById("score-you").textContent = state.scoreYou;
   document.getElementById("score-rival").textContent = state.scoreRival;
@@ -423,7 +502,21 @@ document.querySelectorAll(".prompt-chip").forEach((chip) => {
   chip.onclick = () => handleAiSubmit(chip.dataset.prompt);
 });
 
-document.getElementById("btn-play-again").onclick = () => startBattle(state.currentSubject);
+document.querySelectorAll(".count-opt-btn").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll(".count-opt-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.selectedQuestionCount = Number(btn.dataset.count);
+  };
+});
+document.getElementById("btn-confirm-start-battle").onclick = () => {
+  document.getElementById("quiz-setup-modal").classList.add("hidden");
+  launchLiveBattle(state.pendingSubject, state.selectedQuestionCount);
+};
+document.getElementById("btn-cancel-setup-modal").onclick = () => {
+  document.getElementById("quiz-setup-modal").classList.add("hidden");
+};
+document.getElementById("btn-play-again").onclick = () => launchLiveBattle(state.currentSubject, state.selectedQuestionCount);
 document.getElementById("btn-back-home").onclick = () => showScreen("screen-home");
 document.getElementById("btn-share-challenge").onclick = async () => {
   const text = `Can you beat my ExamBattle score (${state.user.xp} XP)?`;

@@ -1,57 +1,65 @@
 import { APP_CONFIG } from "./config.js";
 
-const QUICK_TOPICS = {
+// Verified reference facts (low-hallucination anchor for history/polity/science)
+const VERIFIED_FACTS = {
   "article 32": {
     title: "Article 32 — Right to Constitutional Remedies",
-    body: "Dr. B.R. Ambedkar ne ise 'Heart & Soul of the Constitution' kaha tha. Iske under Supreme Court 5 writs jaari karta hai: Habeas Corpus, Mandamus, Prohibition, Quo Warranto, aur Certiorari.",
-    trick: "Memory Trick: H-M-P-Q-C (Har Mamla Pehle Quash/Check)."
+    verified: true,
+    body: "Constitution of India ke Article 32 ke tahat Supreme Court 5 writs (Habeas Corpus, Mandamus, Prohibition, Quo Warranto, Certiorari) jaari kar sakta hai. Dr. B.R. Ambedkar ne ise 'Heart and Soul' kaha.",
+    trick: "Trick: H-M-P-Q-C"
   },
   "ohm": {
     title: "Ohm's Law (V = I × R)",
-    body: "Constant temperature par kisi conductor ke across voltage (V), current (I) ke directly proportional hota hai. Resistance R = V / I (unit: Ohm Ω).",
-    trick: "Triangle Trick: Upar V rakho, niche I aur R. Jo chahiye uspe haath rakh do!"
+    verified: true,
+    body: "Constant temperature par potential difference (V) current (I) ke proportional hota hai; R = V / I (SI unit: Ohm).",
+    trick: "Trick: V upar, I × R niche."
   },
-  "profit": {
-    title: "Profit & Loss Short Trick",
-    body: "Profit % = (Profit / CP) × 100. Hamesha Cost Price (CP) par calculate hota hai jab tak question mein SP explicitly na diya ho.",
-    trick: "Agar CP = 100 maan loge toh fraction questions 5 second mein solve honge."
-  },
-  "blood": {
-    title: "Blood Groups & Universal Donor/Recipient",
-    body: "O- (negative) Universal Donor hai kyunki isme A, B, aur Rh antigens nahi hote. AB+ (positive) Universal Recipient hai.",
-    trick: "O- = sabko dene wala, AB+ = sabse lene wala."
+  "1857": {
+    title: "1857 Revolt",
+    verified: true,
+    body: "First War of Indian Independence / Sepoy Mutiny 1857 mein shuru hui (Meerut cantonment, May 1857).",
+    trick: "Date check: Always verify exact day/month from NCERT."
   }
 };
 
-export async function askAiDoubtSolver(questionText, subjectHint = "General") {
+export async function askAiDoubtSolver(questionText, subjectHint = "General", lang = "Hinglish") {
   const clean = questionText.trim();
   if (!clean) return null;
 
-  // If backend endpoint is wired later, call live LLM API here
-  if (APP_CONFIG.backendConnected && APP_CONFIG.aiSolverEndpoint) {
+  const lower = clean.toLowerCase();
+  const matchedFacts = Object.entries(VERIFIED_FACTS)
+    .filter(([k]) => lower.includes(k))
+    .map(([, v]) => v);
+
+  if (APP_CONFIG.backendConnected && APP_CONFIG.endpoints.aiDoubtSolver) {
     try {
-      const res = await fetch(APP_CONFIG.aiSolverEndpoint, {
+      const res = await fetch(APP_CONFIG.endpoints.aiDoubtSolver, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: clean, subject: subjectHint })
+        body: JSON.stringify({
+          question: clean,
+          subject: subjectHint,
+          language: lang,
+          verifiedFacts: matchedFacts
+        })
       });
       if (res.ok) {
         const data = await res.json();
-        return data.reply || "Answer received from AI backend.";
+        if (data?.reply) return data.reply;
       }
-    } catch (e) {
-      // fall through to frontend preview solver
+    } catch (_) {
+      // Fallback to verified anchor below
     }
   }
 
-  // Frontend Smart Demo Response (instant, zero crash before backend wiring)
-  const lower = clean.toLowerCase();
-  for (const key of Object.keys(QUICK_TOPICS)) {
-    if (lower.includes(key)) {
-      const t = QUICK_TOPICS[key];
-      return `📌 **${t.title}**\n\n${t.body}\n\n💡 **Exam Trick:** ${t.trick}`;
-    }
+  if (matchedFacts.length > 0) {
+    const f = matchedFacts[0];
+    return `✅ **${f.title}** *(Verified Anchor)*\n\n${f.body}\n\n💡 ${f.trick}`;
   }
 
-  return `🤖 **AI Tutor (${subjectHint}):**\nMaine tera doubt note kar liya: *"${clean}"*\n\n**Step-by-step approach:**\n1. Pehle core definition/formula identify kar.\n2. Given values ko SI units ya base ratio mein convert kar.\n3. Options elimination se 2 galat choices hata de.\n\n*(Backend AI API connect hote hi yahan Groq/Cerebras se exact live explanation aayega.)*`;
+  if (lower.includes("current affairs") || lower.includes("2026") || lower.includes("2027")) {
+    return `⚠️ **Current Affairs Accuracy Guard:** Live Current Affairs ke liye backend \`questions\` table + scheduled sync connect karna zaroori hai taaki galat/purana data na aaye.`;
+  }
+
+  return `🤖 **AI Tutor (${subjectHint} • ${lang}):**\nDoubt: *"${clean}"*\n\n1. Core concept/formula likho.\n2. Exact dates/facts ke liye backend Edge Function (\`ai-doubt-solver\`) connect karo.\n3. Elimination se 2 galat options hatao.`;
 }

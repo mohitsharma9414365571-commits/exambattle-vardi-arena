@@ -414,3 +414,18 @@ html, body {
 .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin: 14px 0; }
 .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #a855f7, #38bdf8); transition: width 0.15s linear; }
 .modal-body { text-align: left; font-size: 13px; line-height: 1.55; color: var(--muted); max-height: 55vh; overflow-y: auto; }
+
+.quiz-count-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+.count-opt-btn {
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 12px; padding: 10px 4px; font-weight: 800; font-size: 12px; cursor: pointer;
+}
+.count-opt-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #a855f7);
+  color: #fff; border-color: transparent;
+}
+.race-banner {
+  margin-bottom: 10px; padding: 8px 12px; border-radius: 12px;
+  font-size: 12px; font-weight: 700; text-align: center;
+  background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd;
+}

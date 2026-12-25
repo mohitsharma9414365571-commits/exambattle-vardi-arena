@@ -1,12 +1,19 @@
-// ExamBattle Vardi Arena v2 — Frontend Configuration
-// Replace AdMob test IDs with FRESH hackathon AdMob IDs before Play Store release.
+// ExamBattle Vardi Arena v4 — Backend, Auth, Realtime 1v1 & AdMob Config
 export const APP_CONFIG = {
   appName: "ExamBattle",
   tagline: "Vardi Arena",
-  version: "2.0.0",
-  backendConnected: false,
-  backendBaseUrl: "",
-  aiSolverEndpoint: "", // Wire your Supabase Edge Function / Groq / Cerebras proxy here
+  version: "4.0.0",
+  questionCountOptions: [5, 10, 15, 20, 25],
+  defaultQuestionCount: 10,
+  backendConnected: false, // Set true after adding Supabase URL & anon key
+  supabase: {
+    url: "", // e.g. https://xxxx.supabase.co
+    anonKey: ""
+  },
+  endpoints: {
+    aiDoubtSolver: "", // e.g. https://xxxx.supabase.co/functions/v1/ai-doubt-solver
+    questionsRpc: ""
+  },
   admob: {
     enabled: true,
     isTesting: true,
